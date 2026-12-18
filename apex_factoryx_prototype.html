@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX | Factory Operations Command Center</title>
+<style>
+:root{--bg:#0a1020;--panel:#111b30;--panel2:#16233b;--line:#263752;--text:#eaf1ff;--muted:#91a2bd;--blue:#4f9cf9;--cyan:#43d5d0;--green:#43d39e;--amber:#ffbf5b;--red:#ff687b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#162b4c 0,#0a1020 42%);color:var(--text);font:14px Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:#061326;font-weight:700}button.secondary{background:#243653;color:var(--text);border:1px solid #344968}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#512638;color:#ffdbe1;border:1px solid #844053}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.side{background:#0c1527;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:20px}.brand{display:flex;gap:11px;align-items:center;padding:3px 8px}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#4f9cf9,#43d5d0);display:grid;place-items:center;color:#061326;font-weight:900;font-size:18px}.brand strong{font-size:15px;letter-spacing:1.2px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.navlabel{font-size:10px;color:#657995;letter-spacing:1.4px;padding:0 10px;margin:8px 0}.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#aebdd2;padding:12px;border-radius:9px;margin:3px 0;font-weight:600}.nav button.active,.nav button:hover{background:#1a2b46;color:white}.nav .ico{width:18px;text-align:center;color:var(--cyan)}.sidefoot{margin-top:auto;padding:13px;border:1px solid var(--line);border-radius:12px;background:#111d31;color:var(--muted);font-size:11px;line-height:1.5}
+main{padding:26px 30px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:1.8px;font-weight:800}.top h1{font-size:25px;margin:5px 0}.sub{color:var(--muted)}.topright{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 11px;background:#111d31;color:#b9c8dc;font-size:12px}.live{color:var(--green)}.wrap{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(145deg,rgba(21,34,57,.96),rgba(14,24,42,.96));border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 12px 30px #0002}.kpi-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.kpi{font-size:28px;font-weight:800;margin:12px 0 5px;letter-spacing:-1px}.hint{font-size:11px;color:var(--muted)}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.grid2{grid-template-columns:1.3fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 13px}.sectionhead h2{font-size:15px;margin:0}.sectionhead span{color:var(--muted);font-size:11px}.alert{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:11px;background:#3a202d;border:1px solid #794052;margin-bottom:9px}.alert .dot{width:9px;height:9px;border-radius:50%;background:var(--red);margin-top:5px;box-shadow:0 0 12px var(--red)}.alert p{margin:4px 0 0;color:#d6b7c1;font-size:12px}.alert strong{font-size:12px}.alertlist{display:grid;gap:8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8295b1;font-size:10px;letter-spacing:1px;font-weight:700;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #202f48;color:#dce6f5;font-size:12px}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:800;background:#20344e;color:#9ec7ff}.tag.green{background:#153b35;color:#72e0b6}.tag.amber{background:#45351d;color:#ffd17a}.tag.red{background:#482331;color:#ff9bab}.bar{height:7px;background:#263752;border-radius:20px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}.chart{height:185px;display:flex;align-items:end;gap:13px;padding:18px 8px 23px;border-bottom:1px solid var(--line);position:relative}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}.barcol i{width:min(30px,70%);background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:6px 6px 2px 2px;min-height:5px}.barcol small{color:var(--muted);font-size:10px}.barcol b{font-size:10px;color:#d8e7fb}.formrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:125px}.field label{color:var(--muted);font-size:11px}.field input,.field select{background:#0b1527;color:var(--text);border:1px solid #31445f;border-radius:8px;padding:10px;min-width:0;width:100%}.actions{display:flex;gap:7px;flex-wrap:wrap}.page{display:none}.page.active{display:block}.empty{color:var(--muted);padding:20px;text-align:center}.toast{position:fixed;right:22px;bottom:22px;background:#1b304b;border:1px solid #3e628a;color:#eaf4ff;padding:13px 17px;border-radius:11px;box-shadow:0 10px 35px #0008;display:none;z-index:5}.audit{font-size:11px;color:var(--muted);padding:9px 0;border-bottom:1px solid #22334d}.audit b{color:#dce8f8}.modalbg{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:4;padding:20px}.modal{width:min(480px,100%);background:#111d31;border:1px solid var(--line);border-radius:15px;padding:20px}.modal h3{margin-top:0}.muted{color:var(--muted)}.footerline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-top:18px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:12px;position:sticky;top:0;z-index:3;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto;padding:9px}.nav button .ico{display:none}main{padding:20px 14px}.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.topright{width:100%}}
+@media(max-width:430px){.kpis{grid-template-columns:1fr 1fr}.kpi{font-size:23px}.card{padding:13px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">A</div><div><strong>APEX OPS</strong><small>FACTORY COMMAND CENTER</small></div></div>
+ <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+ <button class="active" data-page="overview"><span class="ico">◈</span>Overview</button>
+ <button data-page="inventory"><span class="ico">▦</span>Inventory</button>
+ <button data-page="crm"><span class="ico">◎</span>CRM & Orders</button>
+ <button data-page="attendance"><span class="ico">◷</span>Attendance</button>
+ <button data-page="supply"><span class="ico">⇄</span>Supply Chain</button>
+ <button data-page="audit"><span class="ico">≡</span>Activity Log</button>
+ </nav></div>
+ <div class="sidefoot"><b style="color:#dce9fa">Apex Auto-Components Pvt. Ltd.</b><br>Coimbatore Plant · Demo workspace<br><span class="live">● Systems operational</span></div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">REAL-TIME INDUSTRY OPERATIONS</div><h1 id="pageTitle">Operations Overview</h1><div class="sub">Monitor factory activity, stock health and dispatch readiness.</div></div>
+<div class="topright"><span class="pill"><span class="live">● LIVE SIMULATION</span></span><span class="pill" id="lastUpdated">Updated just now</span><select id="role" class="pill" aria-label="Switch role"><option>Manager</option><option>Admin</option><option>Staff</option></select></div></header>
+
+<section id="overview" class="page active">
+ <div class="wrap kpis">
+  <div class="card"><div class="kpi-top">Raw material SKUs <span>▦</span></div><div class="kpi" id="kpiSku">8</div><div class="hint">Tracked inventory items</div></div>
+  <div class="card"><div class="kpi-top">Low-stock alerts <span class="bad">!</span></div><div class="kpi bad" id="kpiAlerts">1</div><div class="hint">Unique unresolved alerts</div></div>
+  <div class="card"><div class="kpi-top">Present this shift <span>◷</span></div><div class="kpi" id="kpiAttendance">18 / 20</div><div class="hint">Attendance records today</div></div>
+  <div class="card"><div class="kpi-top">Open customer orders <span>⇢</span></div><div class="kpi" id="kpiOrders">12</div><div class="hint">Awaiting dispatch / processing</div></div>
+ </div>
+ <div class="wrap grid2">
+  <div class="card"><div class="sectionhead"><h2>Stock movement</h2><span>Last 7 days · units</span></div><div class="chart" id="stockChart"></div><div class="footerline"><span>Stock-in vs stock-out activity</span><span>Demo data</span></div></div>
+  <div class="card"><div class="sectionhead"><h2>Priority alerts</h2><span id="alertCount">1 active</span></div><div id="overviewAlerts" class="alertlist"></div><div class="footerline"><span>Duplicate unresolved alerts are suppressed</span><button class="ghost" onclick="go('inventory')">Review stock</button></div></div>
+ </div>
+ <div class="wrap grid2" style="margin-top:16px">
+  <div class="card"><div class="sectionhead"><h2>Shift attendance</h2><span>Day shift · 08:00–16:00</span></div><div id="attendanceSummary"></div></div>
+  <div class="card"><div class="sectionhead"><h2>Pending customer follow-ups</h2><span>CRM</span></div><div id="followupSummary"></div></div>
+ </div>
+</section>
+
+<section id="inventory" class="page">
+ <div class="wrap grid2">
+  <div class="card"><div class="sectionhead"><h2>Raw material inventory</h2><span>SKU-level stock visibility</span></div><div class="tablewrap"><table><thead><tr><th>ITEM / SKU</th><th>AVAILABLE</th><th>REORDER AT</th><th>STATUS</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div>
+  <div class="card"><div class="sectionhead"><h2>Record stock-out</h2><span>Manager / Admin / Staff</span></div>
+   <div class="formrow"><div class="field"><label>Product</label><select id="stockSku"></select></div><div class="field"><label>Quantity to issue</label><input id="stockQty" type="number" min="1" value="10"></div></div>
+   <div class="formrow"><div class="field"><label>Reason / Work order</label><input id="stockReason" value="CNC production batch"></div></div>
+   <div class="actions" style="margin-top:13px"><button onclick="stockOut()">Record stock-out</button><button class="secondary" onclick="quickScan()">▦ Scan sample QR</button></div>
+   <p class="hint" id="scanHint">QR simulation: click to auto-select SKU-104 and fill the issue quantity.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="sectionhead"><h2>Inventory transaction history</h2><span>Most recent first</span></div><div class="tablewrap"><table><thead><tr><th>TIME</th><th>SKU</th><th>TYPE</th><th>QTY</th><th>USER</th><th>NOTE</th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
+</section>
+
+<section id="crm" class="page">
+ <div class="wrap grid2">
+  <div class="card"><div class="sectionhead"><h2>Customer orders</h2><span>Order pipeline</span></div><div class="tablewrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEM</th><th>STATUS</th><th>DUE</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
+  <div class="card"><div class="sectionhead"><h2>Create customer order</h2><span>Manager / Admin</span></div>
+   <div class="formrow"><div class="field"><label>Customer</label><input id="customerName" value="Orion Motors"></div><div class="field"><label>Quantity (units)</label><input id="orderQty" type="number" value="250"></div></div>
+   <div class="formrow"><div class="field"><label>Product</label><input id="orderProduct" value="CNC Steel Shafts"></div><div class="field"><label>Dispatch due</label><input id="orderDue" type="date"></div></div>
+   <button style="margin-top:13px" onclick="addOrder()">Create order</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="sectionhead"><h2>Customer follow-ups</h2><span>Pending CRM actions</span></div><div id="crmFollowups"></div></div>
+</section>
+
+<section id="attendance" class="page">
+ <div class="wrap grid2">
+  <div class="card"><div class="sectionhead"><h2>Shift attendance</h2><span>Today's workforce</span></div><div class="tablewrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>CHECK-IN</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></div>
+  <div class="card"><div class="sectionhead"><h2>Record attendance</h2><span>Staff can check in/out</span></div>
+   <div class="formrow"><div class="field"><label>Employee</label><select id="employeeSelect"></select></div></div>
+   <div class="actions" style="margin-top:13px"><button onclick="checkIn()">Check in</button><button class="secondary" onclick="checkOut()">Check out</button></div>
+   <p class="hint">Staff can record their own check-in/check-out. Attendance corrections require Admin or Manager access and are logged.</p>
+  </div>
+ </div>
+</section>
+
+<section id="supply" class="page">
+ <div class="card"><div class="sectionhead"><h2>Supplier & delivery tracking</h2><span>Expected delivery monitoring</span></div><div class="tablewrap"><table><thead><tr><th>SUPPLIER ORDER</th><th>SUPPLIER</th><th>ITEM</th><th>EXPECTED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="supplierRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:16px"><div class="sectionhead"><h2>Replenishment approval</h2><span>Manager / Admin only</span></div><p class="muted" style="font-size:12px">Approve a suggested replenishment for CNC Steel Shafts (SKU-104). Approval is recorded in the activity log.</p><button onclick="approveReplenishment()">Approve replenishment · SKU-104</button></div>
+</section>
+
+<section id="audit" class="page">
+ <div class="card"><div class="sectionhead"><h2>Activity & audit trail</h2><span>Role-aware operational history</span></div><div id="auditRows"></div></div>
+</section>
+<div class="footerline"><span>APEX OPS · Prototype with simulated factory data</span><span>Not connected to physical factory equipment</span></div>
+</main></div>
+<div id="toast" class="toast"></div>
+<script>
+const today=new Date();const iso=d=>d.toISOString().slice(0,10);const dateOffset=n=>{let d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+let role='Manager';
+let products=[
+ {sku:'SKU-104',name:'CNC Steel Shafts',qty:42,reorder:50},
+ {sku:'SKU-105',name:'Aluminium Rods',qty:180,reorder:60},
+ {sku:'SKU-106',name:'Bearing Units',qty:95,reorder:40},
+ {sku:'SKU-107',name:'Fastener Kits',qty:320,reorder:100},
+ {sku:'SKU-108',name:'Copper Bushes',qty:72,reorder:35}
+];
+let transactions=[{time:'09:42',sku:'SKU-104',type:'Stock-out',qty:18,user:'Arun · Staff',note:'CNC production batch'},{time:'09:10',sku:'SKU-105',type:'Stock-in',qty:50,user:'Meena · Manager',note:'Supplier delivery'},{time:'Yesterday',sku:'SKU-104',type:'Stock-out',qty:20,user:'Arun · Staff',note:'Work order WO-219'}];
+let orders=[{id:'ORD-2081',customer:'Orion Motors',item:'CNC Steel Shafts',status:'Processing',due:dateOffset(1)},{id:'ORD-2082',customer:'Nova Auto',item:'Bearing Units',status:'Dispatched',due:dateOffset(0)},{id:'ORD-2083',customer:'Vertex Mobility',item:'Aluminium Rods',status:'Pending',due:dateOffset(2)}];
+let suppliers=[{id:'SUP-771',supplier:'Metro Steel Traders',item:'CNC Steel Shafts',sku:'SKU-104',expected:dateOffset(-1),status:'In Transit'},{id:'SUP-772',supplier:'Prime Metals',item:'Aluminium Rods',sku:'SKU-105',expected:dateOffset(2),status:'Processing'}];
+let employees=[{id:'E-101',name:'Arun Kumar',dept:'CNC',in:'08:02',status:'Present'},{id:'E-102',name:'Meena S',dept:'Assembly',in:'08:10',status:'Present'},{id:'E-103',name:'Rahul P',dept:'Quality',in:'—',status:'Absent'},{id:'E-104',name:'Divya R',dept:'Stores',in:'07:55',status:'Present'}];
+let followups=[{customer:'Orion Motors',task:'Confirm revised dispatch schedule',due:'Today',status:'Pending'},{customer:'Vertex Mobility',task:'Share quality inspection report',due:'Today',status:'Pending'}];
+let audit=[{time:'09:42',user:'Arun · Staff',action:'Recorded stock-out of 18 units',target:'SKU-104'},{time:'09:10',user:'Meena · Manager',action:'Recorded stock-in of 50 units',target:'SKU-105'},{time:'08:10',user:'Meena · Manager',action:'Reviewed day-shift attendance',target:'Attendance'}];
+let alerts=[];
+function timeNow(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function log(action,target){audit.unshift({time:timeNow(),user:role,action,target});}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function canManage(){if(role==='Staff'){toast('Permission denied: Manager/Admin role required.');return false}return true}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={overview:'Operations Overview',inventory:'Inventory Management',crm:'CRM & Customer Orders',attendance:'Shift Attendance',supply:'Supply Chain Tracking',audit:'Activity & Audit Log'};document.getElementById('pageTitle').textContent=names[p];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('role').addEventListener('change',e=>{role=e.target.value;log('Switched active role',role);render();toast('Active role: '+role)});
+function ensureAlerts(){
+ alerts=alerts.filter(a=>a.key!=='low-SKU-104' || products.find(p=>p.sku==='SKU-104').qty<p.reorder);
+ products.forEach(p=>{if(p.qty<p.reorder){let key='low-'+p.sku;if(!alerts.some(a=>a.key===key))alerts.unshift({key,title:'Low stock: '+p.name,desc:p.qty+' units remaining · reorder threshold '+p.reorder,priority:'HIGH',sku:p.sku})}});
+ suppliers.forEach(s=>{if(s.expected<iso(new Date())&&s.status!=='Delivered'){let key='delay-'+s.id;if(!alerts.some(a=>a.key===key))alerts.unshift({key,title:'Supplier delivery overdue',desc:s.id+' · '+s.supplier+' · '+s.item,priority:'HIGH',sku:s.sku})}});
+}
+function render(){
+ ensureAlerts();document.getElementById('lastUpdated').textContent='Updated '+timeNow();
+ document.getElementById('kpiSku').textContent=products.length;
+ document.getElementById('kpiAlerts').textContent=alerts.length;
+ document.getElementById('kpiAttendance').textContent=employees.filter(e=>e.status==='Present').length+' / '+employees.length;
+ document.getElementById('kpiOrders').textContent=orders.filter(o=>o.status!=='Dispatched').length;
+ document.getElementById('alertCount').textContent=alerts.length+' active';
+ document.getElementById('overviewAlerts').innerHTML=alerts.length?alerts.map(a=>`<div class="alert"><i class="dot"></i><div><strong>${a.priority} · ${a.title}</strong><p>${a.desc}</p></div></div>`).join(''):'<div class="empty">No active alerts. Factory operations look healthy.</div>';
+ document.getElementById('inventoryRows').innerHTML=products.map(p=>`<tr><td><b>${p.name}</b><br><span class="muted">${p.sku}</span></td><td>${p.qty}</td><td>${p.reorder}</td><td>${p.qty<p.reorder?'<span class="tag red">LOW STOCK</span>':'<span class="tag green">HEALTHY</span>'}</td></tr>`).join('');
+ document.getElementById('stockSku').innerHTML=products.map(p=>`<option value="${p.sku}">${p.sku} · ${p.name}</option>`).join('');
+ document.getElementById('transactionRows').innerHTML=transactions.map(t=>`<tr><td>${t.time}</td><td>${t.sku}</td><td><span class="tag ${t.type==='Stock-out'?'amber':'green'}">${t.type}</span></td><td>${t.qty}</td><td>${t.user}</td><td>${t.note}</td></tr>`).join('');
+ document.getElementById('orderRows').innerHTML=orders.map(o=>`<tr><td><b>${o.id}</b></td><td>${o.customer}</td><td>${o.item}</td><td><span class="tag ${o.status==='Dispatched'?'green':o.status==='Pending'?'amber':''}">${o.status}</span></td><td>${o.due}</td></tr>`).join('');
+ document.getElementById('supplierRows').innerHTML=suppliers.map(s=>`<tr><td>${s.id}</td><td>${s.supplier}</td><td>${s.item}</td><td>${s.expected}</td><td><span class="tag ${s.expected<iso(new Date())&&s.status!=='Delivered'?'red':'amber'}">${s.expected<iso(new Date())&&s.status!=='Delivered'?'OVERDUE · ':''}${s.status}</span></td><td><button class="ghost" onclick="markDelivered('${s.id}')">Mark delivered</button></td></tr>`).join('');
+ document.getElementById('attendanceRows').innerHTML=employees.map(e=>`<tr><td><b>${e.name}</b><br><span class="muted">${e.id}</span></td><td>${e.dept}</td><td>${e.in}</td><td><span class="tag ${e.status==='Present'?'green':'red'}">${e.status}</span></td><td>${role==='Staff'?'<span class="muted">Self check-in only</span>':`<button class="ghost" onclick="correctAttendance('${e.id}')">Correct</button>`}</td></tr>`).join('');
+ document.getElementById('employeeSelect').innerHTML=employees.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+ document.getElementById('attendanceSummary').innerHTML=employees.map(e=>`<div style="margin:12px 0"><div class="kpi-top"><span>${e.name} · ${e.dept}</span><span class="${e.status==='Present'?'good':'bad'}">${e.status}</span></div><div class="bar"><i style="width:${e.status==='Present'?100:0}%"></i></div></div>`).join('');
+ document.getElementById('followupSummary').innerHTML=followups.filter(f=>f.status==='Pending').map(f=>`<div class="audit"><b>${f.customer}</b> · ${f.task}<br><span class="warn">${f.due} · ${f.status}</span></div>`).join('')||'<div class="empty">No pending follow-ups.</div>';
+ document.getElementById('crmFollowups').innerHTML=followups.map((f,i)=>`<div class="audit"><b>${f.customer}</b> — ${f.task} <span class="warn">(${f.status})</span> ${f.status==='Pending'?`<button class="ghost" onclick="completeFollowup(${i})">Mark done</button>`:''}</div>`).join('');
+ document.getElementById('auditRows').innerHTML=audit.map(a=>`<div class="audit"><b>${a.time}</b> · ${a.user} — ${a.action} <span class="muted">(${a.target})</span></div>`).join('');
+ drawChart();
+}
+function drawChart(){let vals=[34,48,39,66,53,76,61];document.getElementById('stockChart').innerHTML=vals.map((v,i)=>`<div class="barcol"><b>${v}</b><i style="height:${v}%"></i><small>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</small></div>`).join('')}
+function stockOut(){let sku=document.getElementById('stockSku').value,q=Number(document.getElementById('stockQty').value),p=products.find(x=>x.sku===sku);if(!p||!Number.isInteger(q)||q<1){toast('Enter a valid stock-out quantity.');return}if(q>p.qty){toast('Insufficient available stock.');return}if(role==='Staff'||role==='Manager'||role==='Admin'){p.qty-=q;transactions.unshift({time:timeNow(),sku,type:'Stock-out',qty:q,user:role,note:document.getElementById('stockReason').value||'Production issue'});log('Recorded stock-out of '+q+' units',sku);render();toast('Stock updated. Dashboard and alerts refreshed.')} }
+function quickScan(){document.getElementById('stockSku').value='SKU-104';document.getElementById('stockQty').value=5;document.getElementById('scanHint').textContent='QR-SIM-104 scanned: SKU-104 CNC Steel Shafts selected · issue quantity 5';toast('Sample QR scanned: SKU-104')}
+function addOrder(){if(!canManage())return;let customer=document.getElementById('customerName').value.trim(),qty=Number(document.getElementById('orderQty').value),item=document.getElementById('orderProduct').value.trim();if(!customer||!item||qty<1){toast('Complete valid order details.');return}orders.unshift({id:'ORD-'+(2084+orders.length),customer,item:item+' · '+qty+' units',status:'Pending',due:document.getElementById('orderDue').value||dateOffset(3)});log('Created customer order',customer);render();toast('Customer order created.')}
+function checkIn(){let e=employees.find(x=>x.id===document.getElementById('employeeSelect').value);if(role==='Staff'&&e.id!=='E-101'){toast('Staff can only record their own check-in.');return}e.status='Present';e.in=timeNow();log('Checked in employee',e.id);render();toast(e.name+' checked in.')}
+function checkOut(){let e=employees.find(x=>x.id===document.getElementById('employeeSelect').value);if(role==='Staff'&&e.id!=='E-101'){toast('Staff can only record their own check-out.');return}e.status='Checked out';log('Checked out employee',e.id);render();toast(e.name+' checked out.')}
+function correctAttendance(id){if(!canManage())return;let e=employees.find(x=>x.id===id);e.status=e.status==='Present'?'Absent':'Present';log('Corrected attendance status',id);render();toast('Attendance corrected and audit logged.')}
+function markDelivered(id){if(!canManage())return;let s=suppliers.find(x=>x.id===id);s.status='Delivered';log('Marked supplier order delivered',id);render();toast('Supplier delivery updated.')}
+function approveReplenishment(){if(!canManage())return;log('Approved replenishment request','SKU-104 · CNC Steel Shafts');toast('Replenishment approved and logged.')}
+function completeFollowup(i){if(!canManage())return;followups[i].status='Completed';log('Completed customer follow-up',followups[i].customer);render();toast('Follow-up completed.')}
+document.getElementById('orderDue').value=dateOffset(3);
+render();setInterval(()=>{document.getElementById('lastUpdated').textContent='Updated '+timeNow()},15000);
+</script></body></html>
